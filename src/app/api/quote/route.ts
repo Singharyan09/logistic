@@ -1,9 +1,19 @@
+import { getDb } from "@/db";
+import { quotes } from "@/db/schema";
 import { validateQuote, type QuoteInput } from "@/lib/quote";
+
+const newReference = () => "HX-" + crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
+
+const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const orNull = (v: unknown) => str(v) || null;
+
+/** Postgres unique-violation on the reference column (astronomically rare, but retry if it happens). */
+const isDuplicateReference = (err: unknown) =>
+  typeof err === "object" && err !== null && "code" in err && (err as { code: string }).code === "23505";
 
 /**
  * POST /api/quote
- * Validates the request on the server (never trust the client) and returns a reference.
- * TODO: persist to a DB and/or send an email (Resend, Nodemailer, etc.).
+ * Validates the request on the server (never trust the client), stores it in Postgres and returns a reference.
  */
 export async function POST(request: Request) {
   let body: Partial<QuoteInput>;
@@ -18,8 +28,41 @@ export async function POST(request: Request) {
     return Response.json({ message: "Please fix the highlighted fields.", errors }, { status: 422 });
   }
 
-  const reference = "HX-" + crypto.randomUUID().slice(0, 6).toUpperCase();
-  console.log("[quote]", reference, { ...body, receivedAt: new Date().toISOString() });
+  // Whitelist fields explicitly rather than spreading the request body.
+  const row = {
+    name: str(body.name),
+    company: orNull(body.company),
+    email: str(body.email).toLowerCase(),
+    phone: str(body.phone),
+    service: str(body.service),
+    pickup: str(body.pickup),
+    delivery: str(body.delivery),
+    pallets: str(body.pallets) ? Number(str(body.pallets)) : null,
+    weightKg: orNull(body.weight),
+    preferredDate: orNull(body.date),
+    notes: orNull(body.notes),
+    consent: true,
+    ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0].trim() || null,
+    userAgent: request.headers.get("user-agent")?.slice(0, 500) || null,
+  };
 
-  return Response.json({ reference }, { status: 201 });
+  try {
+    const db = getDb();
+    for (let attempt = 0; ; attempt++) {
+      const reference = newReference();
+      try {
+        await db.insert(quotes).values({ ...row, reference });
+        return Response.json({ reference }, { status: 201 });
+      } catch (err) {
+        if (attempt < 2 && isDuplicateReference(err)) continue;
+        throw err;
+      }
+    }
+  } catch (err) {
+    console.error("[quote] failed to save", err);
+    return Response.json(
+      { message: "We couldn't save your request right now. Please try again or call us." },
+      { status: 500 },
+    );
+  }
 }
