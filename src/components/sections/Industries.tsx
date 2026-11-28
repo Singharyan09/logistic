@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { INDUSTRIES } from "@/lib/data";
 import { Icon } from "../Icon";
@@ -21,7 +22,14 @@ export function Industries() {
                 style={{ backgroundImage: `linear-gradient(135deg, ${ind.from}, ${ind.to})` }}
                 className="group relative flex aspect-4/3 items-end overflow-hidden rounded-2xl text-white shadow-card"
               >
-                <span className="absolute inset-0 bg-gradient-to-t from-navy-950/90 to-navy-950/10 transition duration-300 group-hover:from-accent/90 group-hover:to-navy-950/25" />
+                <Image
+                  src={ind.image}
+                  alt={`${ind.name} logistics`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition duration-700 group-hover:scale-105"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-navy-950/10 transition duration-300 group-hover:from-accent/90 group-hover:via-accent/30 group-hover:to-navy-950/20" />
                 <span className="absolute top-5 right-5 grid size-13 place-items-center rounded-xl bg-white/15 backdrop-blur">
                   <Icon name={ind.icon} size={26} />
                 </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { FLEET, FLEET_FILTERS, type FleetCategory } from "@/lib/data";
@@ -43,13 +44,23 @@ export function Fleet({ title = "The right vehicle for every load", eyebrow = "O
               className="flex animate-fade-up flex-col overflow-hidden rounded-2xl bg-white shadow-card transition hover:-translate-y-1.5 hover:shadow-lift"
             >
               <div
-                className="relative grid aspect-16/10 place-items-center text-white/85"
+                className="group/media relative aspect-16/10 overflow-hidden"
                 style={{ backgroundImage: `linear-gradient(135deg, ${v.from}, ${v.to})` }}
               >
+                <Image
+                  src={v.image}
+                  alt={`${v.name} truck`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition duration-500 group-hover/media:scale-105"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-navy-950/25" />
                 <span className="absolute top-3.5 left-3.5 rounded-full bg-accent px-3 py-1 text-[0.7rem] font-semibold tracking-wide text-white uppercase">
                   {TAG[v.cat]}
                 </span>
-                <Icon name={v.icon} size={64} strokeWidth={1.4} />
+                <span className="absolute right-3.5 bottom-3.5 grid size-10 place-items-center rounded-lg bg-white/15 text-white backdrop-blur">
+                  <Icon name={v.icon} size={22} />
+                </span>
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="mb-1.5 text-lg font-semibold">{v.name}</h3>

@@ -6,6 +6,7 @@ export type Vehicle = {
   name: string;
   cat: FleetCategory;
   icon: IconName;
+  image: string;
   from: string;
   to: string;
   desc: string;
@@ -13,28 +14,28 @@ export type Vehicle = {
 };
 
 export const FLEET: Vehicle[] = [
-  { name: "Crane Truck", cat: "trucks", icon: "crane", from: "#13305a", to: "#3a6db0",
+  { name: "Crane Truck", cat: "trucks", icon: "crane", image: "/images/fleet-crane.webp", from: "#13305a", to: "#3a6db0",
     desc: "Integrated hydraulic crane for heavy lifts, site deliveries and machinery placement.",
     specs: ["Up to 8t lift", "Heavy duty", "Site ready"] },
-  { name: "Tautliner", cat: "trucks", icon: "truck", from: "#0b1f3a", to: "#2b5c9a",
+  { name: "Tautliner", cat: "trucks", icon: "truck", image: "/images/fleet-tautliner.webp", from: "#0b1f3a", to: "#2b5c9a",
     desc: "Curtain-sided trailers for fast side loading of palletised freight.",
     specs: ["6–22 pallets", "Tailgate option", "Side load"] },
-  { name: "Prime Mover", cat: "trucks", icon: "truck", from: "#1a2a44", to: "#4a6a95",
+  { name: "Prime Mover", cat: "trucks", icon: "truck", image: "/images/fleet-prime-mover.webp", from: "#1a2a44", to: "#4a6a95",
     desc: "Long-haul interstate power for semi-trailers, B-doubles and container moves.",
     specs: ["Interstate", "B-double rated", "GPS tracked"] },
-  { name: "Refrigerated Truck", cat: "cold", icon: "snow", from: "#0d3b5c", to: "#1f86b8",
+  { name: "Refrigerated Truck", cat: "cold", icon: "snow", image: "/images/fleet-reefer-truck.webp", from: "#0d3b5c", to: "#1f86b8",
     desc: "Temperature-controlled freight from chilled to frozen with live monitoring.",
     specs: ["-25°C to +25°C", "6–14 pallets", "Temp logging"] },
-  { name: "Flatbed", cat: "trucks", icon: "trailer", from: "#2a2f3a", to: "#5a6476",
+  { name: "Flatbed", cat: "trucks", icon: "trailer", image: "/images/fleet-flatbed.webp", from: "#2a2f3a", to: "#5a6476",
     desc: "Open deck for steel, timber, building materials and oversized loads.",
     specs: ["6–14 pallets", "Oversize OK", "Crane access"] },
-  { name: "Pantech", cat: "trucks", icon: "box", from: "#13305a", to: "#5b7fb0",
+  { name: "Pantech", cat: "trucks", icon: "box", image: "/images/fleet-pantech.webp", from: "#13305a", to: "#5b7fb0",
     desc: "Fully enclosed rigid body protecting goods from weather and theft.",
     specs: ["6–14 pallets", "Fully enclosed", "Tailgate"] },
-  { name: "Dry Van", cat: "vans", icon: "van", from: "#3b3f4a", to: "#727b8c",
+  { name: "Dry Van", cat: "vans", icon: "van", image: "/images/fleet-dry-van.webp", from: "#3b3f4a", to: "#727b8c",
     desc: "Nimble, lockable van for metro parcels, small consignments and same-day runs.",
     specs: ["1 tonne", "Lockable", "Same day"] },
-  { name: "Refrigerated Van", cat: "cold", icon: "snow", from: "#0f4c5c", to: "#2aa5b8",
+  { name: "Refrigerated Van", cat: "cold", icon: "snow", image: "/images/fleet-reefer-van.webp", from: "#0f4c5c", to: "#2aa5b8",
     desc: "Compact cold-chain van for pharma, florists and food last-mile delivery.",
     specs: ["2 tonne", "Cold chain", "Metro"] },
 ];
@@ -57,13 +58,13 @@ export const STORAGE: { name: string; icon: IconName; desc: string }[] = [
   { name: "Open Yard Storage", icon: "yard", desc: "Large hardstand for caravans, boats, machinery and bulky equipment." },
 ];
 
-export const INDUSTRIES: { name: string; icon: IconName; from: string; to: string; desc: string }[] = [
-  { name: "Construction", icon: "hardhat", from: "#5a3a12", to: "#b06a1f", desc: "Site deliveries, crane lifts and building materials on schedule." },
-  { name: "Manufacturing", icon: "gear", from: "#1b2f4d", to: "#3e6493", desc: "Inbound raw materials and outbound finished goods, just in time." },
-  { name: "Healthcare & Pharma", icon: "pulse", from: "#0f4c5c", to: "#2a95a8", desc: "Temperature-controlled, compliant handling of medical supplies." },
-  { name: "Retail & E-commerce", icon: "cart", from: "#3a1f55", to: "#7b4db0", desc: "Store replenishment, returns and fast last-mile delivery." },
-  { name: "Food & Beverage", icon: "food", from: "#1f4d2a", to: "#3e9356", desc: "Cold-chain logistics keeping produce fresh from farm to shelf." },
-  { name: "Automotive & Parts", icon: "wrench", from: "#2b2f38", to: "#636b7c", desc: "Spare parts, machinery and vehicle transport across the country." },
+export const INDUSTRIES: { name: string; icon: IconName; image: string; from: string; to: string; desc: string }[] = [
+  { name: "Construction", icon: "hardhat", image: "/images/ind-construction.webp", from: "#5a3a12", to: "#b06a1f", desc: "Site deliveries, crane lifts and building materials on schedule." },
+  { name: "Manufacturing", icon: "gear", image: "/images/ind-manufacturing.webp", from: "#1b2f4d", to: "#3e6493", desc: "Inbound raw materials and outbound finished goods, just in time." },
+  { name: "Healthcare & Pharma", icon: "pulse", image: "/images/ind-healthcare.webp", from: "#0f4c5c", to: "#2a95a8", desc: "Temperature-controlled, compliant handling of medical supplies." },
+  { name: "Retail & E-commerce", icon: "cart", image: "/images/ind-retail.webp", from: "#3a1f55", to: "#7b4db0", desc: "Store replenishment, returns and fast last-mile delivery." },
+  { name: "Food & Beverage", icon: "food", image: "/images/ind-food.webp", from: "#1f4d2a", to: "#3e9356", desc: "Cold-chain logistics keeping produce fresh from farm to shelf." },
+  { name: "Automotive & Parts", icon: "wrench", image: "/images/ind-automotive.webp", from: "#2b2f38", to: "#636b7c", desc: "Spare parts, machinery and vehicle transport across the country." },
 ];
 
 export type Location = { city: string; x: number; y: number; hq?: boolean; depots: string[] };

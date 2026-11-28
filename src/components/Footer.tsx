@@ -57,6 +57,7 @@ export function Footer() {
           <nav className="flex gap-6" aria-label="Legal">
             <a href="#" className="hover:text-accent">Privacy Policy</a>
             <a href="#" className="hover:text-accent">Terms &amp; Conditions</a>
+            <Link href="/credits" className="hover:text-accent">Photo credits</Link>
           </nav>
         </div>
       </div>

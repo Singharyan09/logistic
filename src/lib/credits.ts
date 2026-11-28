@@ -1,0 +1,23 @@
+/** Photo credits. All images are openly licensed (via Openverse) and must stay attributed. Generated from the license data at download time. */
+
+export type Credit = { file: string; title: string; creator: string; license: string; licenseUrl: string; source: string };
+
+export const CREDITS: Credit[] = [
+  { file: "hero.webp", title: "Volvo Truck", creator: "Atomic Taco", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://www.flickr.com/photos/25443792@N05/5608687664" },
+  { file: "about-fleet.webp", title: "Warburton Truck fleet, Enfield", creator: "sludgegulper", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://www.flickr.com/photos/28179929@N08/41768418462" },
+  { file: "about-warehouse.webp", title: "Sealey Warehouse", creator: "toolstop", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://www.flickr.com/photos/42408834@N06/4324416999" },
+  { file: "ind-construction.webp", title: "Construction site cranes", creator: "Michael Burridge", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://wordpress.org/photos/photo/2796228e39/" },
+  { file: "ind-manufacturing.webp", title: "Tesla Motors Assembly Line", creator: "jurvetson", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://www.flickr.com/photos/44124348109@N01/6858583426" },
+  { file: "ind-healthcare.webp", title: "Opened in 2008, this COSSMA", creator: "U.S. Department of Agriculture", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://www.rawpixel.com/image/3306771/free-photo-image-pharmacy-medical-shop-cc0" },
+  { file: "ind-retail.webp", title: "2008 12 26 - Altoona - Onmyodo 1", creator: "thisisbossi", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://www.flickr.com/photos/25622716@N02/3190440714" },
+  { file: "ind-food.webp", title: "HK Central Star Ferry Pier fresh vegetable market October 2022 Px3 05", creator: "Limguang Diamlimma", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: "https://commons.wikimedia.org/w/index.php?curid=124524189" },
+  { file: "ind-automotive.webp", title: "Engine", creator: "Accretion Disc", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://www.flickr.com/photos/23642145@N00/2903185831" },
+  { file: "fleet-crane.webp", title: "Crane truck KS-2561K on Zil-130 base", creator: "ShinePhantom", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/w/index.php?curid=9950139" },
+  { file: "fleet-tautliner.webp", title: "BV53211 (19.10.28, Motorvej 501, Viby J)DSC_3834LR", creator: "Lav Ulv", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://www.flickr.com/photos/99460566@N06/52504127029" },
+  { file: "fleet-prime-mover.webp", title: "Loggers' Playday Parade", creator: "Hugo-90", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://www.flickr.com/photos/32109282@N00/1348920189" },
+  { file: "fleet-reefer-truck.webp", title: "Jamaican Elf", creator: "JLaw45", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://www.flickr.com/photos/27665395@N05/6297355289" },
+  { file: "fleet-flatbed.webp", title: "CM36785 (19.10.28, Motorvej 501, Viby J)DSC_3870LR", creator: "Lav Ulv", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://www.flickr.com/photos/99460566@N06/52538467218" },
+  { file: "fleet-pantech.webp", title: "ISUZU ELF, 6th Gen, Hi-cab White Box truck", creator: "Mj-bird", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/", source: "https://commons.wikimedia.org/w/index.php?curid=11994665" },
+  { file: "fleet-dry-van.webp", title: "Changan CM5 Cargo Van 2013", creator: "RL GNZLZ", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://www.flickr.com/photos/37691369@N08/9478835723" },
+  { file: "fleet-reefer-van.webp", title: "Bidvest 3663 Mercedes Sprinter", creator: "Inverness Trucker", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://www.flickr.com/photos/48048571@N04/16018658836" },
+];

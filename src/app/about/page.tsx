@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
 import { Stats } from "@/components/sections/Stats";
 import { CheckList, CtaBanner, Feature, IconCard, PageHero, SectionHeading } from "@/components/ui";
@@ -31,8 +31,8 @@ export default function AboutPage() {
       <section className="section">
         <div className="container-x grid items-center gap-16 lg:grid-cols-2">
           <Reveal className="relative">
-            <div className="grid aspect-4/3 place-items-center rounded-2xl bg-gradient-to-br from-navy-800 to-[#2b5c9a] text-white/25 shadow-lift">
-              <Icon name="warehouse" strokeWidth={1} className="size-2/5" />
+            <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-gradient-to-br from-navy-800 to-[#2b5c9a] shadow-lift">
+              <Image src="/images/about-warehouse.webp" alt="Warehouse aisle with pallet racking" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
             </div>
             <div className="absolute right-4 -bottom-6 rounded-2xl bg-accent px-6 py-5 font-display text-white shadow-lift lg:-right-5">
               <strong className="block text-4xl leading-none">98.7%</strong>On-time rate

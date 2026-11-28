@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "../Icon";
 
@@ -6,12 +7,12 @@ const BADGES = ["GPS-tracked fleet", "Fully insured", "24-hour quote turnaround"
 export function Hero() {
   return (
     <section className="relative isolate flex min-h-[86vh] items-center overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-[#1f4a80] text-white">
-      {/* Decorative grid + oversized truck. Swap for <Image> or <video> once you have media. */}
+      {/* Background photo under a navy overlay that keeps the text readable. */}
+      <Image src="/images/hero.webp" alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(7_22_48/0.94)_0%,rgb(7_22_48/0.78)_50%,rgb(7_22_48/0.35)_100%)]"
       />
-      <Icon name="truck" strokeWidth={0.6} className="absolute -right-24 bottom-0 -z-10 hidden size-[640px] text-white/6 lg:block" />
 
       <div className="container-x py-20">
         <div className="max-w-2xl">
