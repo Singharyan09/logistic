@@ -35,6 +35,7 @@ src/
     site.ts               Brand, contact details, nav
     data.ts               Fleet, storage, industries, locations, testimonials, FAQs, stats
     quote.ts              Shared validation used by the form and the API
+    email.ts              Customer quote confirmation email (Resend)
 ```
 
 Only the interactive components are `"use client"`. Everything else is a Server Component, and all pages are prerendered as static HTML.
@@ -52,3 +53,6 @@ npm run db:migrate           # create the tables
 npm run db:studio            # browse submitted quotes
 ```
 After changing `src/db/schema.ts`, run `npm run db:generate` to create a new migration, then `npm run db:migrate`.
+
+## Email
+After a quote is saved, the customer gets a confirmation email with their reference, sent via [Resend](https://resend.com) after the response so the form stays fast. Set `RESEND_API_KEY` and `EMAIL_FROM` in `.env.local` (see `.env.example`). If they're missing, the quote is still saved and the email is skipped with a warning in the server logs. To send to any customer, `EMAIL_FROM` must use a domain you've verified in Resend.
