@@ -1,5 +1,7 @@
+import { after } from "next/server";
 import { getDb } from "@/db";
 import { quotes } from "@/db/schema";
+import { sendQuoteConfirmation } from "@/lib/email";
 import { validateQuote, type QuoteInput } from "@/lib/quote";
 
 const newReference = () => "HX-" + crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
@@ -14,6 +16,7 @@ const isDuplicateReference = (err: unknown) =>
 /**
  * POST /api/quote
  * Validates the request on the server (never trust the client), stores it in Postgres and returns a reference.
+ * The customer's confirmation email is sent after the response, so the visitor doesn't wait on it.
  */
 export async function POST(request: Request) {
   let body: Partial<QuoteInput>;
@@ -52,6 +55,7 @@ export async function POST(request: Request) {
       const reference = newReference();
       try {
         await db.insert(quotes).values({ ...row, reference });
+        after(() => sendQuoteConfirmation({ ...row, reference }));
         return Response.json({ reference }, { status: 201 });
       } catch (err) {
         if (attempt < 2 && isDuplicateReference(err)) continue;
