@@ -20,7 +20,10 @@ src/
     services/page.tsx
     about/page.tsx
     contact/page.tsx
-    api/quote/route.ts    POST endpoint with server-side validation
+    api/quote/route.ts    POST endpoint: server-side validation, saves to Postgres
+  db/
+    schema.ts             Drizzle table definitions (quotes)
+    index.ts              Lazy Postgres connection (getDb)
   components/
     Header.tsx            (client) active link, sticky shadow, mobile menu
     Footer.tsx, Logo.tsx, Icon.tsx, BackToTop.tsx
@@ -40,4 +43,12 @@ Only the interactive components are `"use client"`. Everything else is a Server 
 - `cacheComponents` is on (the Next 16 default). Avoid `new Date()` and `Math.random()` in server-rendered code; that's why the copyright year lives in `site.ts`.
 - Photos live in `public/images/` (WebP) and are rendered with `next/image`. Paths are set per item in `src/lib/data.ts`.
 - All photos are openly licensed (CC0 / CC BY / CC BY-SA, sourced via Openverse). Attribution is required: it is listed in `src/lib/credits.ts` and shown on the `/credits` page, linked from the footer. Keep both in sync if you swap an image.
-- To make the quote form do something real, extend `api/quote/route.ts` to save to a DB or send email (Resend, Nodemailer).
+- Quote requests are stored in the `quotes` table (Postgres via Drizzle ORM). Migrations live in `drizzle/`.
+
+## Database
+```bash
+cp .env.example .env.local   # set DATABASE_URL (Neon, Supabase, Vercel Postgres, local...)
+npm run db:migrate           # create the tables
+npm run db:studio            # browse submitted quotes
+```
+After changing `src/db/schema.ts`, run `npm run db:generate` to create a new migration, then `npm run db:migrate`.
