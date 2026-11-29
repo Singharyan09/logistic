@@ -32,7 +32,7 @@ export const quotes = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("quotes_created_at_idx").on(t.createdAt), index("quotes_email_idx").on(t.email)],
-);
+).enableRLS(); // No policies: blocks Supabase's public Data API. The app connects as `postgres`, which bypasses RLS.
 
 export type Quote = typeof quotes.$inferSelect;
 export type NewQuote = typeof quotes.$inferInsert;
