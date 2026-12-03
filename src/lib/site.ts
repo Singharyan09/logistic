@@ -1,9 +1,9 @@
 export const SITE = {
   name: "Haulix",
   legalName: "Haulix Logistics",
-  phone: "+61 400 000 000",
-  phoneHref: "tel:+61400000000",
-  email: "hello@haulix.example",
+  phone: "94677745",
+  phoneHref: "tel:94677745",
+  email: "hulix@gmail.com",
   address: "12 Freight Way, Wingfield SA 5013",
   hours: "Mon – Sat, 7am – 6pm",
   copyrightYear: 2026,
