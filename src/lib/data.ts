@@ -70,12 +70,12 @@ export const INDUSTRIES: { name: string; icon: IconName; image: string; from: st
 export type Location = { city: string; x: number; y: number; hq?: boolean; depots: string[] };
 
 export const LOCATIONS: Location[] = [
-  { city: "Adelaide", x: 300, y: 300, hq: true, depots: ["Head office & main depot — Wingfield", "12,000 m² warehouse", "Metro & regional SA runs"] },
-  { city: "Melbourne", x: 380, y: 340, depots: ["Cross-dock — Laverton North", "Daily Adelaide–Melbourne linehaul", "Cold storage on site"] },
-  { city: "Sydney", x: 445, y: 280, depots: ["Depot — Wetherill Park", "Metro taxi trucks & vans", "Overnight interstate"] },
-  { city: "Canberra", x: 425, y: 305, depots: ["Partner depot — Fyshwick", "Government & retail freight", "Twice-weekly Sydney link"] },
-  { city: "Brisbane", x: 470, y: 195, depots: ["Depot — Eagle Farm", "Port & airport freight", "QLD regional connections"] },
-  { city: "Perth", x: 80, y: 270, depots: ["Partner depot — Kewdale", "Weekly Adelaide–Perth linehaul", "Mining & resources freight"] },
+  { city: "Adelaide", x: 319, y: 292, hq: true, depots: ["Head office & main depot — Wingfield", "12,000 m² warehouse", "Metro & regional SA runs"] },
+  { city: "Melbourne", x: 370, y: 322, depots: ["Cross-dock — Laverton North", "Daily Adelaide–Melbourne linehaul", "Cold storage on site"] },
+  { city: "Sydney", x: 429, y: 281, depots: ["Depot — Wetherill Park", "Metro taxi trucks & vans", "Overnight interstate"] },
+  { city: "Canberra", x: 408, y: 296, depots: ["Partner depot — Fyshwick", "Government & retail freight", "Twice-weekly Sydney link"] },
+  { city: "Brisbane", x: 456, y: 215, depots: ["Depot — Eagle Farm", "Port & airport freight", "QLD regional connections"] },
+  { city: "Perth", x: 120, y: 261, depots: ["Partner depot — Kewdale", "Weekly Adelaide–Perth linehaul", "Mining & resources freight"] },
 ];
 
 export const PARTNERS = ["Northwind", "Bluegum Foods", "Coastline Retail", "Ironbark Build", "Southern Cross Pharma", "Kestrel Parts", "Mallee Mills", "Harbour Freight Co."];

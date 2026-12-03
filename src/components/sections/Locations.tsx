@@ -5,10 +5,6 @@ import { useState } from "react";
 import { LOCATIONS } from "@/lib/data";
 import { SectionHeading } from "../ui";
 
-// Simplified Australia silhouette (viewBox 0 0 560 420)
-const OUTLINE =
-  "M60 210 L95 150 L150 120 L190 95 L215 60 L250 75 L265 50 L300 40 L320 85 L345 95 L360 40 L385 30 L400 90 L430 120 L460 140 L490 185 L505 230 L485 280 L460 320 L430 350 L395 365 L370 350 L345 330 L320 310 L300 300 L270 290 L240 300 L200 300 L160 320 L120 330 L85 320 L65 290 L55 250 Z";
-
 export function Locations() {
   const [active, setActive] = useState(0);
   const hq = LOCATIONS[0];
@@ -55,10 +51,13 @@ export function Locations() {
           </div>
 
           <div className="aspect-4/3 overflow-hidden rounded-2xl bg-navy-800">
-            <svg viewBox="0 0 560 420" role="img" aria-label="Map of depot locations" className="size-full">
-              <path d={OUTLINE} fill="#1c3d6b" stroke="#2f5a92" strokeWidth="2" />
-              <path d="M410 385 l25 0 l-5 20 l-18 -4z" fill="#1c3d6b" />
-              <g stroke="rgb(245 124 0 / .45)" strokeWidth="2" strokeDasharray="6 6" fill="none">
+            <svg viewBox="0 0 560 420" role="img" aria-label="Map of Australia highlighting Western Australia, South Australia, Queensland, New South Wales, Victoria and the Australian Capital Territory" className="size-full">
+              <image href="/images/australia-service-map.svg" width="560" height="420" />
+              <g aria-hidden="true" transform="translate(21 387)">
+                <rect width="12" height="12" rx="2" fill="#a65319" />
+                <text x="20" y="11" className="fill-mist text-[13px]">States and territory served</text>
+              </g>
+              <g stroke="rgb(255 196 135 / .65)" strokeWidth="2" strokeDasharray="6 6" fill="none">
                 {LOCATIONS.slice(1).map((l) => (
                   <path key={l.city} d={`M${hq.x} ${hq.y} Q ${(hq.x + l.x) / 2} ${Math.min(hq.y, l.y) - 50} ${l.x} ${l.y}`} />
                 ))}
@@ -68,11 +67,11 @@ export function Locations() {
                   <circle
                     cx={l.x}
                     cy={l.y}
-                    r="9"
-                    className={i === active ? "fill-white stroke-accent" : "fill-accent"}
-                    strokeWidth={i === active ? 4 : 0}
+                    r="6"
+                    className={i === active ? "fill-white stroke-accent" : "fill-accent stroke-navy-900"}
+                    strokeWidth={i === active ? 3 : 1.5}
                   />
-                  <text x={l.x + 14} y={l.y + 4} className="fill-mist text-[13px] font-medium">{l.city}</text>
+                  <text x={l.x + 14} y={l.y + 4} paintOrder="stroke" stroke="#102746" strokeWidth="3" className="fill-white text-[13px] font-semibold">{l.city}</text>
                 </g>
               ))}
             </svg>
