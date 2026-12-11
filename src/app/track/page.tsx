@@ -1,13 +1,16 @@
+import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Form from "next/form";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Icon } from "@/components/Icon";
+import { getDb } from "@/db";
+import { quotes } from "@/db/schema";
 
 export const metadata: Metadata = {
   title: "Track a Shipment",
-  description: "Look up a Haulix consignment by tracking number.",
+  description: "Check the status of a Haulix quote by reference number.",
 };
 
 const demoReference = "DEMO-1024";
@@ -19,12 +22,12 @@ const demoEvents = [
 
 const trackingQuestions = [
   {
-    question: "Where do I find my tracking number?",
-    answer: "Check your booking confirmation or consignment note. If someone else booked the shipment, ask them for the tracking number.",
+    question: "Where do I find my quote reference?",
+    answer: "Look for the HX- reference in your quote confirmation.",
   },
   {
-    question: "Why hasn’t my shipment status changed?",
-    answer: "Updates can be spaced apart while freight travels between depots.",
+    question: "What status does this page show?",
+    answer: "An HX- reference shows the current status of your quote request.",
   },
 ];
 
@@ -44,7 +47,7 @@ export default function TrackPage({ searchParams }: TrackingPageProps) {
               <Link href="/" className="hover:text-white">Home</Link> / Track
             </nav>
             <h1 className="max-w-xl text-4xl font-bold text-white sm:text-5xl lg:text-6xl">Track your freight</h1>
-            <p className="mt-4 max-w-md text-lg text-mist">Check your shipment status and see its latest movement between depots.</p>
+            <p className="mt-4 max-w-md text-lg text-mist">Check your quote status using the reference from your confirmation.</p>
           </div>
 
           <div className="rounded-2xl bg-white p-6 shadow-lift sm:p-8">
@@ -52,14 +55,14 @@ export default function TrackPage({ searchParams }: TrackingPageProps) {
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/15 text-navy-900">
                 <Icon name="box" size={22} />
               </span>
-              <h2 className="text-xl font-bold">Find your shipment</h2>
+              <h2 className="text-xl font-bold">Find your quote</h2>
             </div>
             <Form action="/track#tracking-result">
-              <label htmlFor="tracking-number" className="mb-2 block text-sm font-semibold">Tracking number</label>
+              <label htmlFor="tracking-number" className="mb-2 block text-sm font-semibold">Quote reference</label>
               <Suspense fallback={<TrackingInput pending />}>
                 <TrackingInputFromQuery searchParams={searchParams} />
               </Suspense>
-              <button type="submit" className="btn btn-primary mt-4 w-full">Track shipment</button>
+              <button type="submit" className="btn btn-primary mt-4 w-full">Check status</button>
             </Form>
             <p id="tracking-help" className="mt-4 text-sm text-muted">
               Live tracking is currently unavailable.{" "}
@@ -117,7 +120,7 @@ function TrackingInput({ trackingNumber = "", pending = false }: { trackingNumbe
       autoCapitalize="characters"
       spellCheck={false}
       defaultValue={trackingNumber.slice(0, 64)}
-      placeholder={pending ? "Loading tracking form…" : "Enter your consignment number"}
+      placeholder={pending ? "Loading tracking form…" : "Enter your HX- reference"}
       aria-describedby="tracking-help"
       className="w-full rounded-lg border border-line px-4 py-3 focus:border-accent focus:outline-none"
     />
@@ -159,10 +162,39 @@ async function TrackingResult({ searchParams }: TrackingPageProps) {
           </div>
         </section>
       ) : (
-        <p className="rounded-xl border border-line bg-white p-5 text-navy-900">
-          {trackingNumber ? "No sample shipment matches that tracking number." : "Enter a tracking number to continue."}
-        </p>
+        <QuoteStatus reference={trackingNumber} />
       )}
     </div>
+  );
+}
+
+async function QuoteStatus({ reference }: { reference: string }) {
+  let status: string | undefined;
+  let message = "Enter a valid quote reference starting with HX-.";
+
+  if (/^HX-[0-9A-F]{8}$/.test(reference)) {
+    try {
+      const [quote] = await getDb()
+        .select({ status: quotes.status })
+        .from(quotes)
+        .where(eq(quotes.reference, reference))
+        .limit(1);
+      status = quote?.status;
+      message = "No quote matches that reference.";
+    } catch {
+      message = "Quote status is temporarily unavailable. Please try again later.";
+    }
+  }
+
+  if (status === undefined) {
+    return <p className="rounded-xl border border-line bg-white p-5 text-navy-900">{message}</p>;
+  }
+
+  return (
+    <section className="rounded-2xl border border-line bg-white p-6 shadow-card" aria-labelledby="quote-status">
+      <p className="text-sm text-muted">Quote reference · {reference}</p>
+      <h2 id="quote-status" className="mt-2 text-xl font-bold">Quote status</h2>
+      <p className="mt-1 text-lg font-semibold">{status}</p>
+    </section>
   );
 }
