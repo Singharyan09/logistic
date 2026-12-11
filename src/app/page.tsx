@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LocationsRedirect } from "@/components/LocationsRedirect";
 import { Reveal } from "@/components/Reveal";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
@@ -17,6 +18,7 @@ import { STATS } from "@/lib/data";
 export default function HomePage() {
   return (
     <>
+      <LocationsRedirect />
       <Hero />
       <Stats items={STATS.home} />
 
